@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>New Year 2027 · World Clock</title>
+    <style>
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0e1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ----- NIGHT SKY ----- */
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #0a0e1f 0%, #141b33 35%, #1c284a 65%, #0f1429 100%);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 10%;
+            width: clamp(70px, 12vw, 130px);
+            height: clamp(70px, 12vw, 130px);
+            background: radial-gradient(circle at 30% 30%, #f9f3d9, #d4c89a);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #f5e7b0, 0 0 120px #f5e7b060, 0 0 200px #f5e7b030;
+            z-index: 1;
+        }
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 22%;
+            width: 18%;
+            height: 18%;
+            background: radial-gradient(circle, #c4b68a 10%, #a89870 80%);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        .moon::before {
+            content: '';
+            position: absolute;
+            bottom: 25%;
+            right: 20%;
+            width: 12%;
+            height: 12%;
+            background: radial-gradient(circle, #b8aa80 10%, #8f8260 80%);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .aurora {
+            position: absolute;
+            bottom: 10%;
+            left: -10%;
+            width: 70%;
+            height: 40%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(80, 200, 255, 0.15), rgba(20, 180, 120, 0.08) 40%, transparent 70%);
+            filter: blur(40px);
+            border-radius: 50%;
+            z-index: 1;
+            animation: auroraMove 12s ease-in-out infinite alternate;
+        }
+        .aurora2 {
+            position: absolute;
+            bottom: 20%;
+            right: -5%;
+            width: 60%;
+            height: 30%;
+            background: radial-gradient(ellipse at 70% 40%, rgba(150, 100, 255, 0.12), rgba(40, 200, 200, 0.06) 50%, transparent 70%);
+            filter: blur(50px);
+            border-radius: 50%;
+            z-index: 1;
+            animation: auroraMove2 18s ease-in-out infinite alternate;
+        }
+        @keyframes auroraMove {
+            0% { transform: translateX(0px) scale(1); opacity: 0.6; }
+            100% { transform: translateX(120px) scale(1.2); opacity: 1; }
+        }
+        @keyframes auroraMove2 {
+            0% { transform: translateX(0px) scale(1); opacity: 0.4; }
+            100% { transform: translateX(-80px) scale(1.3); opacity: 0.9; }
+        }
+
+       
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ----- SANTA ----- */
+        .santa {
+            position: fixed;
+            font-size: clamp(3.2rem, 8vw, 5.5rem);
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 20px rgba(255, 200, 50, 0.4));
+            will-change: transform, left, top;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .santa.show {
+            opacity: 1;
+        }
+
+        /* ----- GLASS CARD ----- */
+        .glass-card {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(10, 14, 30, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 4rem 2rem 4rem 2rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 100, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            font-size: clamp(2.4rem, 8vw, 4.2rem);
+            letter-spacing: 3px;
+            color: #f6e9b2;
+            text-shadow: 0 4px 30px rgba(255, 215, 100, 0.25);
+            margin-bottom: 0.1rem;
+        }
+
+        .subhead {
+            text-align: center;
+            color: rgba(200, 215, 240, 0.7);
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px dashed rgba(255, 215, 100, 0.15);
+            padding-bottom: 0.7rem;
+        }
+
+    
+        .main-timer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 1.6rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 3rem 1.5rem 3rem 1.5rem;
+            padding: 1.4rem 1.2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+
+        .time-block .number {
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
+            font-weight: 600;
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.05rem 0.6rem;
+            border-radius: 1.5rem;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .time-block .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+            font-weight: 300;
+        }
+
+    
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .city-card {
+            background: rgba(8, 12, 28, 0.55);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem 1rem 2rem 1rem;
+            padding: 1.2rem 0.6rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .city-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(255, 215, 100, 0.25);
+            background: rgba(30, 40, 80, 0.65);
+            box-shadow: 0 14px 32px #00000080;
+        }
+
+        .city-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #f0e6c5;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .city-name span {
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 6px #f6b83d);
+        }
+
+        .city-time {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.05rem 0.9rem;
+            border-radius: 2.5rem;
+            display: inline-block;
+            margin: 0.2rem 0;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .city-offset {
+            font-size: 0.7rem;
+            color: #8f9fc7;
+            background: #1a1f3a;
+            padding: 0.15rem 0.9rem;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 1px solid #3a4060;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            color: #6a7ca0;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-top: 1px solid #2d3452;
+            padding-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+        }
+
+        .glow-text {
+            color: #d4c9a8;
+        }
+
+        @media (max-width: 640px) {
+            .glass-card {
+                padding: 1.8rem 0.8rem;
+                border-radius: 2.5rem 1.2rem;
+            }
+            .main-timer {
+                gap: 0.5rem 0.2rem;
+                padding: 0.9rem 0.2rem;
+            }
+            .time-block {
+                min-width: 45px;
+            }
+            .time-block .number {
+                font-size: 1.8rem;
+                padding: 0 0.2rem;
+            }
+            .cities-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.8rem;
+            }
+            .city-time {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .time-block .number {
+                font-size: 1.5rem;
+            }
+            .time-block .label {
+                font-size: 0.5rem;
+                letter-spacing: 1.5px;
+            }
+            .city-name {
+                font-size: 0.95rem;
+            }
+            .city-time {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NIGHT SKY -->
+<div class="night-sky">
+    <div class="moon"></div>
+    <div class="aurora"></div>
+    <div class="aurora2"></div>
+</div>
+
+<!-- SNOW -->
+<canvas id="snowCanvas"></canvas>
+
+
+<div class="santa" id="santa">🎅</div>
+
+
+<div class="glass-card">
+    <h1>✨ 2027 ✨</h1>
+    <div class="subhead">New Year · World Cities</div>
+
+    <div class="main-timer" id="mainTimer">
+        <div class="time-block"><span class="number" id="days">00</span><span class="label">days</span></div>
+        <div class="time-block"><span class="number" id="hours">00</span><span class="label">hours</span></div>
+        <div class="time-block"><span class="number" id="minutes">00</span><span class="label">minutes</span></div>
+        <div class="time-block"><span class="number" id="seconds">00</span><span class="label">seconds</span></div>
+    </div>
+
+    <div class="cities-grid" id="citiesContainer"></div>
+
+    <div class="footer-note">
+        <span>⏳ <span class="glow-text">countdown to 01.01.2027 00:00</span></span>
+        <span>🌍 <span id="cityCountDisplay">7</span> cities</span>
+        <span>🌙 <span id="santaStatus">Santa flying ✨</span></span>
+    </div>
+</div>
+
+<script>
+    (function() {
+       
+        const cities = [
+            { name: 'Kyiv', flag: '🇺🇦', offset: 2 },
+            { name: 'London', flag: '🇬🇧', offset: 0 },
+            { name: 'New York', flag: '🇺🇸', offset: -5 },
+            { name: 'Tokyo', flag: '🇯🇵', offset: 9 },
+            { name: 'Sydney', flag: '🇦🇺', offset: 11 },
+            { name: 'Dubai', flag: '🇦🇪', offset: 4 },
+            { name: 'Paris', flag: '🇫🇷', offset: 1 }
+        ];
+
+        const TARGET_DATE_UTC = Date.UTC(2027, 0, 1, 0, 0, 0);
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const citiesContainer = document.getElementById('citiesContainer');
+        const cityCountDisplay = document.getElementById('cityCountDisplay');
+        const santaStatus = document.getElementById('santaStatus');
+
+        cityCountDisplay.textContent = cities.length;
+
+        function renderCityCards() {
+            let html = '';
+            cities.forEach(city => {
+                const id = `city-${city.name.replace(/\s/g, '')}`;
+                html += `
+                    <div class="city-card" data-offset="${city.offset}">
+                        <div class="city-name"><span>${city.flag}</span> ${city.name}</div>
+                        <div class="city-time" id="${id}">--:--:--</div>
+                        <div class="city-offset">UTC ${city.offset >= 0 ? '+' : ''}${city.offset}</div>
+                    </div>
+                `;
+            });
+            citiesContainer.innerHTML = html;
+        }
+        renderCityCards();
+
+        function padZero(n) { return String(n).padStart(2, '0'); }
+
+        function updateAllTimers() {
+            const now = new Date();
+            const nowUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+                                     now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds());
+
+            let diffMs = TARGET_DATE_UTC - nowUtcMs;
+            if (diffMs < 0) diffMs = 0;
+
+            const totalSec = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            const seconds = Math.floor(totalSec % 60);
+
+            daysEl.textContent = padZero(days);
+            hoursEl.textContent = padZero(hours);
+            minutesEl.textContent = padZero(minutes);
+            secondsEl.textContent = padZero(seconds);
+
+            cities.forEach(city => {
+                const offsetMs = city.offset * 3600 * 1000;
+                const cityTargetUtc = TARGET_DATE_UTC - offsetMs;
+                let cityDiff = cityTargetUtc - nowUtcMs;
+                let cityPast = false;
+                if (cityDiff < 0) { cityPast = true; cityDiff = 0; }
+
+                const cSec = Math.floor(cityDiff / 1000);
+                const cDays = Math.floor(cSec / 86400);
+                const cHours = Math.floor((cSec % 86400) / 3600);
+                const cMin = Math.floor((cSec % 3600) / 60);
+                const cSecs = Math.floor(cSec % 60);
+
+                let display = '';
+                if (cDays > 0) {
+                    display = `${cDays}d ${padZero(cHours)}:${padZero(cMin)}:${padZero(cSecs)}`;
+                } else {
+                    display = `${padZero(cHours)}:${padZero(cMin)}:${padZero(cSecs)}`;
+                }
+                if (cityPast && cityDiff === 0) display = '🎉 00:00:00';
+
+                const el = document.getElementById(`city-${city.name.replace(/\s/g, '')}`);
+                if (el) el.textContent = display;
+            });
+        }
+
+        updateAllTimers();
+        setInterval(updateAllTimers, 1000);
+
+        
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const SNOW_COUNT = 120;
+        for (let i = 0; i < SNOW_COUNT; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.5 + 1.5,
+                speed: Math.random() * 1.2 + 0.4,
+                wind: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.7 + 0.3,
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (const s of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                ctx.fill();
+                s.y += s.speed;
+                s.x += s.wind + Math.sin(s.y * 0.005) * 0.2;
+                if (s.y > height) { s.y = -5; s.x = Math.random() * width; }
+                if (s.x > width) s.x = 0;
+                if (s.x < 0) s.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        // ----- SANTA (15% chance) -----
+        const santaEl = document.getElementById('santa');
+        let santaActive = false;
+        let santaTimeout = null;
+
+        function launchSanta() {
+            if (santaActive) return;
+            if (Math.random() > 0.15) {
+                scheduleSanta();
+                return;
+            }
+
+            santaActive = true;
+            const startX = -80;
+            const startY = 5 + Math.random() * 25;
+            const endX = window.innerWidth + 80;
+            const duration = 5000 + Math.random() * 3000;
+
+            santaEl.style.left = startX + 'px';
+            santaEl.style.top = startY + '%';
+            santaEl.classList.add('show');
+            santaStatus.textContent = '🎅 Santa is flying!';
+
+            const startTime = performance.now();
+
+            function animateSanta(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const x = startX + (endX - startX) * progress;
+                const yOffset = Math.sin(progress * Math.PI * 3) * 20;
+                santaEl.style.left = x + 'px';
+                santaEl.style.top = `calc(${startY}% + ${yOffset}px)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSanta);
+                } else {
+                    santaEl.classList.remove('show');
+                    santaActive = false;
+                    santaStatus.textContent = '🌙 Santa flew away ❄️';
+                    scheduleSanta();
+                }
+            }
+            requestAnimationFrame(animateSanta);
+        }
+
+        function scheduleSanta() {
+            if (santaTimeout) clearTimeout(santaTimeout);
+            const delay = 6000 + Math.random() * 12000;
+            santaTimeout = setTimeout(() => {
+                launchSanta();
+            }, delay);
+        }
+
+        setTimeout(() => {
+            launchSanta();
+        }, 3000);
+
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && !santaActive) {
+                scheduleSanta();
+            }
+        });
+
+        setInterval(() => {
+            if (!santaActive && !santaTimeout) {
+                santaStatus.textContent = '❄️ Santa is resting ...';
+            }
+        }, 5000);
+
+    })();
+</script>
+</body>
+</html>
