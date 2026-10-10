@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
-    <title>New Year 2027 · World Clock</title>
+    <title>New Year 2027 · World Clock & Advent</title>
     <style>
-    
         * {
             margin: 0;
             padding: 0;
@@ -103,7 +102,6 @@
             100% { transform: translateX(-80px) scale(1.3); opacity: 0.9; }
         }
 
-       
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -165,7 +163,6 @@
             padding-bottom: 0.7rem;
         }
 
-    
         .main-timer {
             display: flex;
             flex-wrap: wrap;
@@ -174,7 +171,7 @@
             background: rgba(0, 0, 0, 0.25);
             border-radius: 3rem 1.5rem 3rem 1.5rem;
             padding: 1.4rem 1.2rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             border: 1px solid rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(4px);
         }
@@ -209,7 +206,454 @@
             font-weight: 300;
         }
 
-    
+        /* ===== ADVENT CALENDAR ===== */
+        .advent-section {
+            margin-top: 0.5rem;
+            margin-bottom: 2.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 2.5rem 1.5rem;
+            padding: 1.5rem 1.2rem 1.8rem;
+            border: 1px solid rgba(255, 215, 100, 0.10);
+            backdrop-filter: blur(4px);
+        }
+
+        .advent-title {
+            text-align: center;
+            color: #f6e9b2;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .advent-sub {
+            text-align: center;
+            color: #8f9fc7;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .advent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .advent-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 0.9rem;
+            background: linear-gradient(145deg, #1a2540, #0f1628);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            color: #c9d3ee;
+            cursor: default;
+            transition: 0.2s ease;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advent-cell.opened {
+            background: linear-gradient(145deg, #2b3a12, #1b2a0a);
+            border-color: rgba(180, 230, 100, 0.35);
+            color: #d8ffb0;
+            cursor: default;
+        }
+
+        .advent-cell.today {
+            border-color: #f6b83d;
+            box-shadow: 0 0 18px rgba(246, 184, 61, 0.45);
+            animation: todayPulse 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .advent-cell.today:hover {
+            transform: scale(1.08);
+            background: linear-gradient(145deg, #3a2e10, #2a1f08);
+        }
+
+        .advent-cell.locked {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .advent-cell .emoji {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.5));
+        }
+
+        @keyframes todayPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(246, 184, 61, 0.3); }
+            50% { box-shadow: 0 0 24px rgba(246, 184, 61, 0.75); }
+        }
+
+        /* ===== TREE AREA ===== */
+        .tree-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .tree-label {
+            color: #b9c6e6;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .tree-wrap {
+            position: relative;
+            width: clamp(220px, 55vw, 340px);
+            height: clamp(240px, 60vw, 360px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Simple CSS tree */
+        .tree {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .tree-tier {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 12% 12% / 60% 60% 12% 12%;
+            background: linear-gradient(180deg, #1f6b3a, #0f4522 80%);
+            box-shadow: inset 0 -8px 16px rgba(0, 0, 0, 0.4), 0 4px 18px rgba(0, 0, 0, 0.5);
+        }
+
+        .tree-tier.t1 { bottom: 0;      width: 100%;  height: 42%; }
+        .tree-tier.t2 { bottom: 26%;    width: 76%;   height: 40%; }
+        .tree-tier.t3 { bottom: 52%;    width: 52%;   height: 38%; }
+        .tree-tier.t4 { bottom: 74%;    width: 30%;   height: 26%; }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: -6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14%;
+            height: 12%;
+            background: linear-gradient(180deg, #5a3a1a, #3a2410);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: -2%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px #ffd966) drop-shadow(0 0 22px #ffb347);
+            animation: starGlow 2.4s ease-in-out infinite alternate;
+            z-index: 3;
+        }
+
+        @keyframes starGlow {
+            0% { filter: drop-shadow(0 0 8px #ffd966) drop-shadow(0 0 16px #ffb347); transform: translateX(-50%) scale(1); }
+            100% { filter: drop-shadow(0 0 16px #ffe89b) drop-shadow(0 0 32px #ffb347); transform: translateX(-50%) scale(1.12); }
+        }
+
+        .ornament {
+            position: absolute;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.6));
+            z-index: 4;
+            animation: ornamentPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        @keyframes ornamentPop {
+            0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+            70% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        /* ===== NOTES ON TREE ===== */
+        .note {
+            position: absolute;
+            width: 60px;
+            min-height: 50px;
+            max-height: 80px;
+            background: linear-gradient(160deg, #fff7c2, #ffe680);
+            color: #4a3a10;
+            font-size: 0.6rem;
+            line-height: 1.15;
+            padding: 5px 4px 4px;
+            border-radius: 3px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 -2px 4px rgba(0,0,0,0.06);
+            cursor: pointer;
+            z-index: 6;
+            overflow: hidden;
+            word-break: break-word;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            animation: notePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: top center;
+            text-align: center;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .note::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #e8b84a, #a87a20);
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .note::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 12px;
+            background: #c9a34a;
+        }
+        .note:hover {
+            transform: translate(-50%, -50%) scale(1.12) rotate(-2deg) !important;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 220, 100, 0.5);
+            z-index: 20;
+        }
+        .note .note-text {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            pointer-events: none;
+        }
+
+        @keyframes notePop {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
+            70% { transform: translate(-50%, -50%) scale(1.15) rotate(6deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
+        }
+
+        .tree-controls {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tree-btn {
+            background: linear-gradient(145deg, #2a3a60, #1a2440);
+            color: #f6e9b2;
+            border: 1px solid rgba(255, 215, 100, 0.25);
+            padding: 0.55rem 1.1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font-weight: 600;
+        }
+        .tree-btn:hover {
+            background: linear-gradient(145deg, #3a4a80, #2a3460);
+            border-color: rgba(255, 215, 100, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .tree-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem;
+            z-index: 100;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal {
+            background: linear-gradient(160deg, #1a2440, #0f1830);
+            border: 1px solid rgba(255, 215, 100, 0.25);
+            border-radius: 2rem 1rem 2rem 1rem;
+            padding: 1.8rem 1.5rem 1.4rem;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 60px rgba(255, 200, 80, 0.08);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h3 {
+            color: #f6e9b2;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .modal .modal-sub {
+            color: #8f9fc7;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .modal textarea {
+            width: 100%;
+            min-height: 120px;
+            max-height: 240px;
+            padding: 0.8rem 0.9rem;
+            border-radius: 1rem 0.6rem 1rem 0.6rem;
+            border: 1px solid rgba(255, 215, 100, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+            color: #f0e6c5;
+            font-size: 0.95rem;
+            font-family: inherit;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s ease;
+        }
+        .modal textarea:focus {
+            border-color: rgba(255, 215, 100, 0.6);
+            box-shadow: 0 0 20px rgba(255, 200, 80, 0.25);
+        }
+        .modal textarea::placeholder {
+            color: #5a6890;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 0.65rem 1rem;
+            border-radius: 1.4rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-weight: 600;
+            transition: 0.2s ease;
+            min-width: 90px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #f6b83d, #d89520);
+            color: #2a1a00;
+            border-color: #ffd966 !important;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #ffc94d, #e8a830);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 180, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #c9d3ee;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-danger {
+            background: rgba(200, 50, 50, 0.15);
+            color: #ff8a8a;
+            border-color: rgba(255, 80, 80, 0.35);
+            flex: 0 0 auto !important;
+            min-width: 60px;
+        }
+        .btn-danger:hover {
+            background: rgba(220, 60, 60, 0.3);
+            color: #ffb0b0;
+        }
+
+        /* ===== NEW YEAR GREETING ===== */
+        .newyear-screen {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .newyear-screen h2 {
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            color: #ffe89b;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 200, 80, 0.6);
+            animation: greetingPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes greetingPulse {
+            0% { text-shadow: 0 0 18px rgba(255, 200, 80, 0.4); }
+            100% { text-shadow: 0 0 42px rgba(255, 220, 120, 0.85); }
+        }
+
+        .newyear-screen p {
+            color: #cdd8f0;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.8;
+            max-width: 640px;
+            margin: 0 auto 1rem;
+        }
+
+        .newyear-screen .big-emoji {
+            font-size: clamp(3rem, 10vw, 5rem);
+            display: block;
+            margin-bottom: 1rem;
+            animation: floatUp 3s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CITIES ===== */
         .cities-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -321,6 +765,16 @@
             .city-time {
                 font-size: 1.3rem;
             }
+            .advent-grid {
+                grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+                gap: 0.4rem;
+            }
+            .note {
+                width: 48px;
+                min-height: 42px;
+                max-height: 64px;
+                font-size: 0.52rem;
+            }
         }
 
         @media (max-width: 420px) {
@@ -352,10 +806,10 @@
 <!-- SNOW -->
 <canvas id="snowCanvas"></canvas>
 
-
+<!-- SANTA -->
 <div class="santa" id="santa">🎅</div>
 
-
+<!-- MAIN CARD -->
 <div class="glass-card">
     <h1>✨ 2027 ✨</h1>
     <div class="subhead">New Year · World Cities</div>
@@ -367,6 +821,10 @@
         <div class="time-block"><span class="number" id="seconds">00</span><span class="label">seconds</span></div>
     </div>
 
+    <!-- ADVENT CALENDAR / NEW YEAR SCREEN -->
+    <div id="adventSection"></div>
+
+    <!-- CITIES -->
     <div class="cities-grid" id="citiesContainer"></div>
 
     <div class="footer-note">
@@ -378,7 +836,9 @@
 
 <script>
     (function() {
-       
+        /* ============================================================
+           CONFIG
+        ============================================================ */
         const cities = [
             { name: 'Kyiv', flag: '🇺🇦', offset: 2 },
             { name: 'London', flag: '🇬🇧', offset: 0 },
@@ -391,6 +851,24 @@
 
         const TARGET_DATE_UTC = Date.UTC(2027, 0, 1, 0, 0, 0);
 
+        // Advent: December 1..24 (24 ornaments)
+        const ADVENT_START_MONTH = 11; // December (0-indexed)
+        const ADVENT_START_DAY = 1;
+        const ADVENT_END_DAY = 24;
+
+        // ⚠️ ТЕСТОВЫЙ РЕЖИМ: разрешает открыть день 1 в любой день года.
+        const TEST_MODE = true;
+        const TEST_ALLOWED_DAY = 1;
+
+        const ORNAMENT_POOL = [
+            '🔴','🟡','🟢','🔵','🟣','🟠','⚪','🟤',
+            '⭐','🌟','✨','💫','🎀','🎁','🔔','🍬',
+            '🍭','🕯️','❄️','☃️','🦌','🧦','🧤','🎄'
+        ];
+
+        /* ============================================================
+           ELEMENTS
+        ============================================================ */
         const daysEl = document.getElementById('days');
         const hoursEl = document.getElementById('hours');
         const minutesEl = document.getElementById('minutes');
@@ -398,9 +876,13 @@
         const citiesContainer = document.getElementById('citiesContainer');
         const cityCountDisplay = document.getElementById('cityCountDisplay');
         const santaStatus = document.getElementById('santaStatus');
+        const adventSection = document.getElementById('adventSection');
 
         cityCountDisplay.textContent = cities.length;
 
+        /* ============================================================
+           CITIES
+        ============================================================ */
         function renderCityCards() {
             let html = '';
             cities.forEach(city => {
@@ -467,7 +949,9 @@
         updateAllTimers();
         setInterval(updateAllTimers, 1000);
 
-        
+        /* ============================================================
+           SNOW
+        ============================================================ */
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let width, height;
@@ -509,7 +993,9 @@
         }
         drawSnow();
 
-        // ----- SANTA (15% chance) -----
+        /* ============================================================
+           SANTA
+        ============================================================ */
         const santaEl = document.getElementById('santa');
         let santaActive = false;
         let santaTimeout = null;
@@ -562,9 +1048,7 @@
             }, delay);
         }
 
-        setTimeout(() => {
-            launchSanta();
-        }, 3000);
+        setTimeout(() => { launchSanta(); }, 3000);
 
         document.addEventListener('visibilitychange', function() {
             if (!document.hidden && !santaActive) {
@@ -577,6 +1061,381 @@
                 santaStatus.textContent = '❄️ Santa is resting ...';
             }
         }, 5000);
+
+        /* ============================================================
+           ADVENT CALENDAR + TREE + NOTES
+        ============================================================ */
+        const STORAGE_KEY = 'ny2027_advent_v1';
+        const NOTES_KEY = 'ny2027_notes_v1';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed.opened === 'object') return parsed;
+                }
+            } catch (e) {}
+            return { opened: {} };
+        }
+
+        function saveState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadNotes() {
+            try {
+                const raw = localStorage.getItem(NOTES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function saveNotes(notes) {
+            try {
+                localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+            } catch (e) {}
+        }
+
+        let adventState = loadState();
+        let notes = loadNotes();
+
+        function getOrnamentForDay(day) {
+            return ORNAMENT_POOL[(day * 7 + 3) % ORNAMENT_POOL.length];
+        }
+
+        function getOrnamentPosition(day) {
+            const rand = (seed) => {
+                let x = Math.sin(seed * 9999 + 12345) * 10000;
+                return x - Math.floor(x);
+            };
+            const tierIndex = (day - 1) % 4;
+            const tiers = [
+                { top: 10, bottom: 26, minX: 30, maxX: 70 },
+                { top: 30, bottom: 48, minX: 20, maxX: 80 },
+                { top: 52, bottom: 70, minX: 12, maxX: 88 },
+                { top: 74, bottom: 92, minX: 6,  maxX: 94 }
+            ];
+            const tier = tiers[tierIndex];
+            const r1 = rand(day * 3 + 1);
+            const r2 = rand(day * 5 + 7);
+            const x = tier.minX + (tier.maxX - tier.minX) * r1;
+            const y = tier.top + (tier.bottom - tier.top) * r2;
+            return { x, y };
+        }
+
+        // Позиция для заметки: по краям ёлки, чтобы не мешали игрушкам
+        function getNotePosition(index) {
+            const rand = (seed) => {
+                let x = Math.sin(seed * 7919 + 4321) * 10000;
+                return x - Math.floor(x);
+            };
+            const r1 = rand(index * 13 + 5);
+            const r2 = rand(index * 17 + 11);
+            // По бокам ёлки: x от 3 до 22 или от 78 до 97
+            const side = r1 > 0.5 ? 1 : -1;
+            const xBase = side > 0 ? 82 + r2 * 14 : 4 + r2 * 14;
+            const yBase = 15 + r1 * 70; // 15% .. 85%
+            return { x: xBase, y: yBase };
+        }
+
+        function getTodayLocalDate() {
+            const now = new Date();
+            return { year: now.getFullYear(), month: now.getMonth(), day: now.getDate() };
+        }
+
+        function getAvailableAdventDay() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth();
+            const d = now.getDate();
+
+            if (TEST_MODE) {
+                return TEST_ALLOWED_DAY;
+            }
+
+            if (y === 2026 && m === 11) {
+                if (d >= 1 && d <= ADVENT_END_DAY) return d;
+                if (d > ADVENT_END_DAY) return ADVENT_END_DAY;
+            }
+            if (y < 2026 || (y === 2026 && m < 11)) return 0;
+            return ADVENT_END_DAY;
+        }
+
+        function shouldShowNewYearScreen() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth();
+            const d = now.getDate();
+            if (y > 2027) return true;
+            if (y === 2027) return true;
+            if (y === 2026 && m === 11 && d === 31) {
+                return false;
+            }
+            return false;
+        }
+
+        // ---- Render ----
+        function renderAdvent() {
+            if (shouldShowNewYearScreen()) {
+                renderNewYearScreen();
+                return;
+            }
+
+            const availableDay = getAvailableAdventDay();
+
+            let html = `
+                <div class="advent-section">
+                    <div class="advent-title">🎄 Advent Calendar 🎄</div>
+                    <div class="advent-sub">Open one window each day in December & decorate the tree</div>
+                    <div class="advent-grid" id="adventGrid"></div>
+
+                    <div class="tree-area">
+                        <div class="tree-label">Your Christmas Tree</div>
+                        <div class="tree-wrap" id="treeWrap">
+                            <div class="tree">
+                                <div class="tree-trunk"></div>
+                                <div class="tree-tier t1"></div>
+                                <div class="tree-tier t2"></div>
+                                <div class="tree-tier t3"></div>
+                                <div class="tree-tier t4"></div>
+                                <div class="tree-star">⭐</div>
+                            </div>
+                        </div>
+                        <div class="tree-controls">
+                            <button class="tree-btn" id="addNoteBtn">📝 Add a note</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            adventSection.innerHTML = html;
+
+            const grid = document.getElementById('adventGrid');
+            const treeWrap = document.getElementById('treeWrap');
+            const addNoteBtn = document.getElementById('addNoteBtn');
+
+            // Render 24 cells
+            for (let day = 1; day <= ADVENT_END_DAY; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'advent-cell';
+                cell.dataset.day = day;
+
+                const isOpened = !!adventState.opened[day];
+                const isToday = (day === availableDay) && !isOpened;
+
+                if (isOpened) {
+                    cell.classList.add('opened');
+                    cell.innerHTML = `<span class="emoji">${adventState.opened[day]}</span>`;
+                } else if (isToday) {
+                    cell.classList.add('today');
+                    cell.textContent = day;
+                } else if (day < availableDay && !isOpened) {
+                    if (!TEST_MODE) {
+                        cell.classList.add('today');
+                        cell.textContent = day;
+                    } else {
+                        cell.classList.add('locked');
+                        cell.textContent = day;
+                    }
+                } else {
+                    cell.classList.add('locked');
+                    cell.textContent = day;
+                }
+
+                cell.addEventListener('click', () => onAdventCellClick(day, cell));
+                grid.appendChild(cell);
+            }
+
+            // Render ornaments on tree
+            Object.keys(adventState.opened).forEach(dayStr => {
+                const day = parseInt(dayStr, 10);
+                if (!adventState.opened[day]) return;
+                const pos = getOrnamentPosition(day);
+                const orn = document.createElement('div');
+                orn.className = 'ornament';
+                orn.textContent = adventState.opened[day];
+                orn.style.left = pos.x + '%';
+                orn.style.top = pos.y + '%';
+                orn.style.transform = 'translate(-50%, -50%)';
+                treeWrap.appendChild(orn);
+            });
+
+            // Render notes on tree
+            notes.forEach((note, idx) => {
+                const pos = note.pos || getNotePosition(idx);
+                const noteEl = document.createElement('div');
+                noteEl.className = 'note';
+                noteEl.style.left = pos.x + '%';
+                noteEl.style.top = pos.y + '%';
+                noteEl.style.transform = 'translate(-50%, -50%)';
+                noteEl.title = note.text;
+                const textEl = document.createElement('div');
+                textEl.className = 'note-text';
+                textEl.textContent = note.text;
+                noteEl.appendChild(textEl);
+                noteEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openNoteModal(note, idx);
+                });
+                treeWrap.appendChild(noteEl);
+            });
+
+            // Add note button
+            addNoteBtn.addEventListener('click', () => {
+                openNoteModal(null, -1);
+            });
+        }
+
+        function onAdventCellClick(day, cell) {
+            if (adventState.opened[day]) return;
+
+            const availableDay = getAvailableAdventDay();
+
+            if (TEST_MODE) {
+                if (day !== TEST_ALLOWED_DAY) return;
+            } else {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = now.getMonth();
+                if (!(y === 2026 && m === 11)) return;
+                if (day > availableDay) return;
+            }
+
+            const ornament = getOrnamentForDay(day);
+            adventState.opened[day] = ornament;
+            saveState(adventState);
+            renderAdvent();
+        }
+
+        /* ============================================================
+           NOTE MODAL
+        ============================================================ */
+        let currentModal = null;
+
+        function openNoteModal(note, index) {
+            if (currentModal) currentModal.remove();
+
+            const isNew = !note;
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal">
+                    <h3>${isNew ? '📝 New note' : '✏️ Edit note'}</h3>
+                    <div class="modal-sub">${isNew ? 'Write anything you like — wish, plan, greeting…' : 'Update or delete your note'}</div>
+                    <textarea id="noteText" placeholder="Type your wish, plan, or greeting here…" maxlength="200">${isNew ? '' : escapeHtml(note.text)}</textarea>
+                    <div class="modal-actions">
+                        ${isNew ? '' : '<button class="btn-danger" id="deleteNoteBtn">🗑️</button>'}
+                        <button class="btn-secondary" id="cancelNoteBtn">Cancel</button>
+                        <button class="btn-primary" id="saveNoteBtn">${isNew ? 'Hang it 🎄' : 'Save'}</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            currentModal = overlay;
+
+            const textarea = overlay.querySelector('#noteText');
+            const saveBtn = overlay.querySelector('#saveNoteBtn');
+            const cancelBtn = overlay.querySelector('#cancelNoteBtn');
+            const deleteBtn = overlay.querySelector('#deleteNoteBtn');
+
+            setTimeout(() => textarea.focus(), 50);
+
+            function close() {
+                overlay.remove();
+                currentModal = null;
+            }
+
+            cancelBtn.addEventListener('click', close);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) close();
+            });
+            document.addEventListener('keydown', function escHandler(e) {
+                if (e.key === 'Escape') {
+                    close();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            });
+
+            saveBtn.addEventListener('click', () => {
+                const text = textarea.value.trim();
+                if (!text) {
+                    textarea.focus();
+                    textarea.style.borderColor = 'rgba(255,80,80,0.7)';
+                    setTimeout(() => { textarea.style.borderColor = ''; }, 800);
+                    return;
+                }
+
+                if (isNew) {
+                    const pos = getNotePosition(notes.length);
+                    notes.push({ text, pos });
+                } else {
+                    notes[index].text = text;
+                }
+                saveNotes(notes);
+                close();
+                renderAdvent();
+            });
+
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', () => {
+                    notes.splice(index, 1);
+                    saveNotes(notes);
+                    close();
+                    renderAdvent();
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderNewYearScreen() {
+            adventSection.innerHTML = `
+                <div class="advent-section newyear-screen">
+                    <span class="big-emoji">🎉🎆🎇</span>
+                    <h2>Happy New Year 2027!</h2>
+                    <p>
+                        Wishing you a year full of joy, health, love, and unforgettable moments.
+                        May every day bring you new reasons to smile and new dreams to chase.
+                    </p>
+                    <p>
+                        Cheers to new beginnings and a wonderful year ahead! 🥂✨
+                    </p>
+                    <p style="margin-top:1.5rem; color:#f6e9b2; letter-spacing:2px;">
+                        🎄 Thank you for decorating the tree with us! 🎄
+                    </p>
+                </div>
+            `;
+        }
+
+        // Initial render
+        renderAdvent();
+
+        // Refresh advent at midnight (check every minute)
+        setInterval(() => {
+            const now = new Date();
+            if (now.getHours() === 0 && now.getMinutes() === 0) {
+                renderAdvent();
+            }
+        }, 60000);
+
+        // Also re-render if user returns to tab after midnight
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                renderAdvent();
+            }
+        });
 
     })();
 </script>
