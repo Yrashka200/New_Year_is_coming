@@ -182,6 +182,131 @@
         .postcard { display: block; width: 100%; height: auto; }
         .download-wrap { display: flex; justify-content: center; margin-top: 16px; }
         .download { min-height: 46px; }
+
+        .letter-launch { margin: 34px auto 0; text-align: center; }
+        .letter-button {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            width: min(290px, 82vw);
+            aspect-ratio: 1.55;
+            border: 0;
+            border-radius: 4px;
+            color: #563d25;
+            background:
+                linear-gradient(145deg, transparent 49.5%, rgba(112, 73, 38, .24) 50%, transparent 50.8%) 0 0 / 50% 100%,
+                linear-gradient(215deg, transparent 49.5%, rgba(112, 73, 38, .24) 50%, transparent 50.8%) 100% 0 / 50% 100%,
+                linear-gradient(35deg, #d4b680 0 49.5%, transparent 50%) 0 100% / 50% 62%,
+                linear-gradient(-35deg, #cbaa70 0 49.5%, transparent 50%) 100% 100% / 50% 62%,
+                #e7d0a3;
+            box-shadow: 0 24px 65px rgba(0, 0, 0, .38), inset 0 0 35px rgba(111, 69, 31, .16);
+            cursor: pointer;
+            transform: rotate(-1deg);
+            transition: transform .22s ease, filter .22s ease;
+        }
+        .letter-button:hover { transform: rotate(0deg) translateY(-5px); filter: brightness(1.05); }
+        .letter-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+        .wax-seal {
+            display: grid;
+            place-items: center;
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(95, 28, 28, .55);
+            border-radius: 48% 52% 46% 54%;
+            color: #edc98b;
+            background: radial-gradient(circle at 35% 30%, #b94a43, #7e2927 72%);
+            box-shadow: 0 5px 15px rgba(73, 25, 20, .5), inset 0 0 12px rgba(62, 16, 16, .55);
+            font-family: Georgia, serif;
+            font-size: 1.45rem;
+            transform: rotate(4deg);
+        }
+        .letter-caption { margin: 15px 0 0; color: var(--muted); font-family: Georgia, serif; font-size: .95rem; }
+
+        .letter-view {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: none;
+            overflow: auto;
+            padding: 22px;
+            background: rgba(22, 15, 10, .78);
+            backdrop-filter: blur(12px);
+        }
+        .letter-view.open { display: block; animation: rise .28s ease both; }
+        .letter-sheet {
+            width: min(760px, 100%);
+            min-height: calc(100vh - 44px);
+            margin: 0 auto;
+            padding: clamp(28px, 7vw, 70px);
+            border: 1px solid #b79a68;
+            color: #493723;
+            background:
+                repeating-linear-gradient(0deg, transparent 0 31px, rgba(115, 92, 57, .09) 32px 33px),
+                linear-gradient(135deg, rgba(255, 255, 255, .24), transparent 35%),
+                #efe1ba;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, .48), inset 0 0 80px rgba(139, 100, 52, .14);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .letter-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(107, 78, 43, .28); padding-bottom: 16px; }
+        .letter-date { color: #806946; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+        .letter-back {
+            border: 1px solid rgba(107, 78, 43, .32);
+            border-radius: 999px;
+            padding: 8px 13px;
+            color: #60482f;
+            background: rgba(255, 255, 255, .18);
+            cursor: pointer;
+        }
+        .letter-sheet h2 { margin: 28px 0 7px; font-size: clamp(2.2rem, 8vw, 4.1rem); font-weight: 500; letter-spacing: -.03em; }
+        .letter-intro { margin: 0 0 28px; color: #806946; font-style: italic; }
+        .letter-field { display: grid; gap: 8px; margin: 20px 0; }
+        .letter-field label { color: #755938; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .letter-field input, .letter-field textarea {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid rgba(107, 78, 43, .28);
+            outline: 0;
+            color: #493723;
+            background: transparent;
+            font: 1.08rem Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+        }
+        .letter-field input { padding: 8px 2px; }
+        .letter-field textarea { min-height: 120px; padding: 10px 2px; resize: vertical; }
+        .letter-field textarea:focus, .letter-field input:focus { border-bottom-color: #966a3d; box-shadow: 0 1px 0 #966a3d; }
+        .letter-field input::placeholder, .letter-field textarea::placeholder { color: rgba(107, 78, 43, .48); }
+        .letter-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .letter-save, .letter-pdf {
+            min-height: 44px;
+            border: 1px solid rgba(107, 78, 43, .38);
+            border-radius: 4px;
+            padding: 0 18px;
+            color: #493723;
+            background: rgba(255, 255, 255, .22);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .letter-save { color: #fff8dc; background: #7a3d35; border-color: #65322b; }
+        .letter-photo-section { display: grid; grid-template-columns: minmax(0, 1fr) 170px; align-items: end; gap: 12px; margin: 22px 0; }
+        .letter-photo-section label { color: #755938; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .letter-photo-upload { width: 100%; margin-top: 8px; color: #755938; font-family: inherit; font-size: .82rem; }
+        .letter-photo-upload::file-selector-button { margin-right: 8px; border: 1px solid rgba(107, 78, 43, .38); border-radius: 4px; padding: 9px 12px; color: #493723; background: rgba(255, 255, 255, .25); cursor: pointer; }
+        .letter-format { width: 100%; border: 1px solid rgba(107, 78, 43, .38); border-radius: 4px; padding: 9px 10px; color: #493723; background: rgba(255, 255, 255, .22); font-family: inherit; }
+        .letter-photo-preview { display: none; width: 220px; height: 220px; margin: 12px auto 4px; overflow: hidden; border: 8px solid #fffaf0; box-shadow: 0 10px 25px rgba(82, 55, 27, .22); background: #ded3b3; transform: rotate(-1deg); }
+        .letter-photo-preview.visible { display: block; }
+        .letter-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .letter-photo-preview.portrait { width: 190px; height: 250px; }
+        .letter-photo-preview.landscape { width: 280px; height: 180px; transform: rotate(1deg); }
+        .letter-status { min-height: 20px; margin: 12px 0 0; color: #806946; font-size: .82rem; }
+        .letter-watermark {
+            margin: 38px 0 0;
+            padding-top: 14px;
+            border-top: 1px solid rgba(107, 78, 43, .18);
+            color: rgba(107, 78, 43, .72);
+            font: 500 14px Georgia, "Times New Roman", serif;
+            letter-spacing: .02em;
+            text-align: center;
+        }
         footer { padding: 25px 10px 0; color: #7e8b7f; font-size: .76rem; line-height: 1.7; text-align: center; }
         footer a { color: var(--green); }
 
@@ -213,6 +338,21 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+        @media (max-width: 480px) {
+            .letter-view { padding: 8px; }
+            .letter-sheet { min-height: calc(100vh - 16px); padding: 24px 20px 36px; }
+            .letter-topline { align-items: flex-start; }
+            .letter-field textarea { min-height: 105px; }
+            .letter-photo-section { grid-template-columns: 1fr; }
+            .letter-photo-preview.landscape { width: min(280px, 100%); }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            .letter-view.open, .letter-view.open * { visibility: visible; }
+            .letter-view.open { position: absolute; inset: 0; display: block; overflow: visible; padding: 0; background: #fff; }
+            .letter-sheet { width: 100%; min-height: 100vh; box-shadow: none; }
+            .letter-back, .letter-actions, .letter-status { display: none; }
         }
     </style>
 </head>
@@ -258,6 +398,13 @@
         </header>
 
         <section class="city-grid" id="cityGrid" aria-label="New Year countdowns around the world"></section>
+
+        <section class="letter-launch" aria-labelledby="letter-title">
+            <button class="letter-button" id="openLetter" type="button" aria-haspopup="dialog">
+                <span class="wax-seal" aria-hidden="true">A</span>
+            </button>
+            <p class="letter-caption" id="letter-title">Open a letter to remember this year</p>
+        </section>
 
         <section class="panel create" aria-labelledby="create-title">
             <h2 id="create-title">Make a holiday postcard</h2>
@@ -316,6 +463,53 @@
             Public profile photos are read from X and served by <a href="https://pbs.twimg.com" target="_blank" rel="noopener noreferrer">X’s image CDN</a>. Usernames are used only to find profile photos.
         </footer>
     </main>
+    <div class="letter-view" id="letterView" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+        <article class="letter-sheet">
+            <div class="letter-topline">
+                <span class="letter-date" id="letterDate"></span>
+                <button class="letter-back" id="closeLetter" type="button">← Back</button>
+            </div>
+            <h2 id="letterHeading">My Year 2026</h2>
+            <p class="letter-intro">A quiet place to keep what mattered most.</p>
+            <div class="letter-field">
+                <label for="letterGood">The good moments</label>
+                <textarea id="letterGood" placeholder="The days, people, small joys, and moments I want to remember…"></textarea>
+            </div>
+            <div class="letter-field">
+                <label for="letterLearned">What this year taught me</label>
+                <textarea id="letterLearned" placeholder="What did I learn about myself, life, or the people around me?"></textarea>
+            </div>
+            <div class="letter-field">
+                <label for="letterWishes">My wishes for the coming year</label>
+                <textarea id="letterWishes" placeholder="What do I hope for, dream about, or want to begin?"></textarea>
+            </div>
+            <div class="letter-field">
+                <label for="letterGrateful">My letter of thanks</label>
+                <textarea id="letterGrateful" placeholder="Dear family, friends, and special moments…"></textarea>
+            </div>
+            <div class="letter-photo-section">
+                <label for="letterPhoto">A photo from this year
+                    <input class="letter-photo-upload" id="letterPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <label for="letterPhotoFormat">Photo format
+                    <select class="letter-format" id="letterPhotoFormat">
+                        <option value="square">Square</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="landscape">Landscape</option>
+                    </select>
+                </label>
+            </div>
+            <div class="letter-photo-preview" id="letterPhotoPreview" aria-label="Selected photo">
+                <img id="letterPhotoImage" alt="Memory from this year">
+            </div>
+            <div class="letter-actions">
+                <button class="letter-save" id="saveLetter" type="button">Save my letter</button>
+                <button class="letter-pdf" id="savePdf" type="button">Save as PDF</button>
+            </div>
+            <p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p>
+            <p class="letter-watermark">Made by 2027iscoming.vercel.app</p>
+        </article>
+    </div>
     <script>
         (() => {
             const cities = [
@@ -1019,6 +1213,250 @@
             window.addEventListener('resize', resizeSnow);
             resizeSnow();
             drawSnow();
+
+            const openLetterButton = document.getElementById('openLetter');
+            const letterView = document.getElementById('letterView');
+            const closeLetterButton = document.getElementById('closeLetter');
+            const letterStatus = document.getElementById('letterStatus');
+            const letterFields = ['letterGood', 'letterLearned', 'letterWishes', 'letterGrateful'];
+            const letterStorageKey = 'year2026-letter';
+            const letterPhotoInput = document.getElementById('letterPhoto');
+            const letterPhotoFormat = document.getElementById('letterPhotoFormat');
+            const letterPhotoPreview = document.getElementById('letterPhotoPreview');
+            const letterPhotoImage = document.getElementById('letterPhotoImage');
+
+            function getLetterDraft() {
+                try {
+                    return JSON.parse(localStorage.getItem(letterStorageKey) || '{}');
+                } catch {
+                    return {};
+                }
+            }
+
+            function loadLetterDraft() {
+                const draft = getLetterDraft();
+                letterFields.forEach((id) => {
+                    document.getElementById(id).value = draft[id] || '';
+                });
+                letterPhotoFormat.value = draft.photoFormat || 'square';
+                updatePhotoFormat();
+                if (draft.photo) {
+                    letterPhotoImage.src = draft.photo;
+                    letterPhotoPreview.classList.add('visible');
+                } else {
+                    letterPhotoImage.removeAttribute('src');
+                    letterPhotoPreview.classList.remove('visible');
+                }
+            }
+
+            function openLetter() {
+                loadLetterDraft();
+                letterView.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                letterView.scrollTop = 0;
+                history.replaceState(null, '', '#letter');
+                closeLetterButton.focus();
+            }
+
+            function closeLetter() {
+                letterView.classList.remove('open');
+                document.body.style.overflow = '';
+                if (location.hash === '#letter') {
+                    history.replaceState(null, '', location.pathname + location.search);
+                }
+                openLetterButton.focus();
+            }
+
+            document.getElementById('letterDate').textContent =
+                new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+            loadLetterDraft();
+            openLetterButton.addEventListener('click', openLetter);
+            closeLetterButton.addEventListener('click', closeLetter);
+            letterView.addEventListener('click', (event) => {
+                if (event.target === letterView) closeLetter();
+            });
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && letterView.classList.contains('open')) closeLetter();
+            });
+            window.addEventListener('hashchange', () => {
+                if (location.hash === '#letter') openLetter();
+                else if (letterView.classList.contains('open')) closeLetter();
+            });
+            if (location.hash === '#letter') openLetter();
+
+            document.getElementById('saveLetter').addEventListener('click', () => {
+                const draft = {};
+                letterFields.forEach((id) => {
+                    draft[id] = document.getElementById(id).value;
+                });
+                draft.photoFormat = letterPhotoFormat.value;
+                draft.photo = letterPhotoImage.getAttribute('src') || '';
+                try {
+                    localStorage.setItem(letterStorageKey, JSON.stringify(draft));
+                    letterStatus.textContent = 'Your letter has been saved in this browser.';
+                } catch {
+                    letterStatus.textContent = 'This browser could not save the letter.';
+                }
+            });
+
+            letterFields.forEach((id) => {
+                document.getElementById(id).addEventListener('input', () => {
+                    letterStatus.textContent = '';
+                });
+            });
+
+            function updatePhotoFormat() {
+                letterPhotoPreview.classList.remove('square', 'portrait', 'landscape');
+                letterPhotoPreview.classList.add(letterPhotoFormat.value);
+                letterStatus.textContent = '';
+            }
+
+            letterPhotoFormat.addEventListener('change', updatePhotoFormat);
+            letterPhotoInput.addEventListener('change', () => {
+                const file = letterPhotoInput.files && letterPhotoInput.files[0];
+                if (!file) return;
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                    letterStatus.textContent = 'Please choose a JPG, PNG, or WebP photo.';
+                    letterPhotoInput.value = '';
+                    return;
+                }
+                if (file.size > 12 * 1024 * 1024) {
+                    letterStatus.textContent = 'Please choose a photo smaller than 12 MB.';
+                    letterPhotoInput.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    letterPhotoImage.onload = () => {
+                        letterPhotoPreview.classList.add('visible');
+                        letterStatus.textContent = '';
+                    };
+                    letterPhotoImage.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            function loadExportScript(src) {
+                return new Promise((resolve, reject) => {
+                    const existing = document.querySelector(`script[src="${src}"]`);
+                    if (existing) {
+                        if (existing.dataset.loaded === 'true') {
+                            resolve();
+                        } else {
+                            existing.addEventListener('load', resolve, { once: true });
+                            existing.addEventListener('error', reject, { once: true });
+                        }
+                        return;
+                    }
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = () => {
+                        script.dataset.loaded = 'true';
+                        resolve();
+                    };
+                    script.onerror = () => reject(new Error(`Could not load ${src}`));
+                    document.head.appendChild(script);
+                });
+            }
+
+            async function saveLetterAsPdf() {
+                const saveButton = document.getElementById('savePdf');
+                saveButton.disabled = true;
+                letterStatus.textContent = 'Creating your PDF…';
+
+                try {
+                    await Promise.all([
+                        loadExportScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'),
+                        loadExportScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js')
+                    ]);
+
+                    if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+                        throw new Error('PDF tools could not be loaded.');
+                    }
+
+                    const sourceSheet = document.querySelector('.letter-sheet');
+                    const exportSheet = sourceSheet.cloneNode(true);
+                    exportSheet.style.position = 'fixed';
+                    exportSheet.style.left = '-10000px';
+                    exportSheet.style.top = '0';
+                    exportSheet.style.width = '760px';
+                    exportSheet.style.height = 'auto';
+                    exportSheet.style.minHeight = '0';
+                    exportSheet.classList.add('export-sheet');
+
+                    exportSheet.querySelectorAll('.letter-actions, .letter-status, .letter-photo-section, .letter-topline .letter-back').forEach((element) => {
+                        element.remove();
+                    });
+                    exportSheet.querySelectorAll('textarea').forEach((textarea) => {
+                        const value = document.createElement('div');
+                        value.textContent = textarea.value || '';
+                        value.style.minHeight = '78px';
+                        value.style.padding = '10px 2px';
+                        value.style.borderBottom = '1px solid rgba(107, 78, 43, .28)';
+                        value.style.whiteSpace = 'pre-wrap';
+                        value.style.lineHeight = '1.65';
+                        textarea.replaceWith(value);
+                    });
+
+                    document.body.appendChild(exportSheet);
+
+                    const canvas = await window.html2canvas(exportSheet, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#efe1ba',
+                        windowWidth: 900
+                    });
+                    exportSheet.remove();
+
+                    const pdf = new window.jspdf.jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: 'a4',
+                        compress: true
+                    });
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const pxPerPage = Math.floor(canvas.width * (pageHeight / pageWidth));
+                    let offsetY = 0;
+                    let pageNumber = 0;
+
+                    while (offsetY < canvas.height) {
+                        const remainingHeight = Math.min(pxPerPage, canvas.height - offsetY);
+                        const pageCanvas = document.createElement('canvas');
+                        pageCanvas.width = canvas.width;
+                        pageCanvas.height = remainingHeight;
+                        pageCanvas.getContext('2d').drawImage(
+                            canvas,
+                            0, offsetY, canvas.width, remainingHeight,
+                            0, 0, canvas.width, remainingHeight
+                        );
+
+                        if (pageNumber > 0) pdf.addPage();
+                        const imageHeight = remainingHeight * pageWidth / canvas.width;
+                        pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageWidth, imageHeight, undefined, 'FAST');
+                        offsetY += remainingHeight;
+                        pageNumber++;
+                    }
+
+                    pdf.save('my-year-2026-letter.pdf');
+                    letterStatus.textContent = 'Your PDF has been downloaded.';
+                } catch (error) {
+                    exportSheetCleanup();
+                    letterStatus.textContent = error instanceof Error ? error.message : 'Could not create the PDF.';
+                } finally {
+                    saveButton.disabled = false;
+                }
+            }
+
+            function exportSheetCleanup() {
+                const exportSheet = document.querySelector('.letter-sheet.export-sheet');
+                if (exportSheet) exportSheet.remove();
+            }
+
+            document.getElementById('savePdf').addEventListener('click', () => {
+                saveLetterAsPdf();
+            });
         })();
     </script>
 </body>
