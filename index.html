@@ -88,6 +88,9 @@
             .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
             .brand { color: var(--gold); }
             .season { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; }
+            .source-notice { margin: 14px 0 -18px; color: var(--muted); font-size: .75rem; text-align: center; }
+            .source-notice a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+            .source-notice a:hover { color: var(--cream); }
 
             header { padding: 42px 10px 30px; text-align: center; }
             .eyebrow { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
@@ -113,7 +116,7 @@
             .main-time { min-width: 64px; }
             .main-time strong { display: block; color: #fff; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgba(255, 255, 255, .2); }
             .main-time span { display: block; margin-top: 6px; color: rgba(255, 255, 255, .55); font-size: .63rem; letter-spacing: .18em; text-transform: uppercase; }
-            .main-timers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 620px; margin: 22px auto 0; }
+            .main-timers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 620px; margin: 22px auto 0; }
             .main-timers .main-timer { margin: 0; width: 100%; }
             .timer-label { display: block; margin-bottom: 9px; color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
 
@@ -139,8 +142,6 @@
             .unit span { display: block; margin-top: 3px; color: var(--muted); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
             .holiday-divider { display: flex; align-items: center; gap: 8px; margin: 15px 0 8px; color: var(--gold); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
             .holiday-divider::after { flex: 1; height: 1px; background: var(--line); content: ""; }
-            .city-timer.christmas-timer .unit strong { color: var(--green); }
-
             .panel { border: 1px solid var(--line); border-radius: 28px 18px; background: rgba(9, 13, 28, .76); box-shadow: 0 24px 70px rgba(0, 0, 0, .4); backdrop-filter: blur(14px); }
             .create { margin-top: 34px; padding: clamp(22px, 5vw, 38px); }
             .create h2 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-weight: 500; }
@@ -369,6 +370,7 @@
                 <span class="brand">✦ A little year-end magic</span>
                 <span class="season">Christmas &amp; New Year</span>
             </div>
+            <p class="source-notice">Source code is available on <a href="https://github.com/Yrashka200/New_Year_is_coming" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 
             <header>
                 <div class="eyebrow">A winter night around the world</div>
@@ -376,15 +378,6 @@
                 <div class="subhead">Christmas &amp; New Year · World cities</div>
                 <p class="intro">One magical season, many celebrations. See when Christmas and the New Year arrive across the world.</p>
                 <div class="main-timers">
-                    <div>
-                        <span class="timer-label">Christmas · 25 December</span>
-                        <div class="main-timer" id="christmasTimer" role="timer" aria-label="Countdown to Christmas">
-                            <div class="main-time"><strong id="christmasDays">00</strong><span>Days</span></div>
-                            <div class="main-time"><strong id="christmasHours">00</strong><span>Hours</span></div>
-                            <div class="main-time"><strong id="christmasMinutes">00</strong><span>Minutes</span></div>
-                            <div class="main-time"><strong id="christmasSeconds">00</strong><span>Seconds</span></div>
-                        </div>
-                    </div>
                     <div>
                         <span class="timer-label">New Year · 1 January</span>
                         <div class="main-timer" id="mainTimer" role="timer" aria-label="Countdown to New Year">
@@ -552,17 +545,6 @@
                     return guess;
                 }
 
-                function christmasInstant(year, zone) {
-                    const desired = Date.UTC(year, 11, 25, 0, 0, 0);
-                    let guess = desired;
-                    for (let i = 0; i < 3; i++) {
-                        const local = partsInZone(new Date(guess), zone);
-                        const localAsUtc = Date.UTC(local.year, local.month - 1, local.day, local.hour, local.minute, local.second);
-                        guess += desired - localAsUtc;
-                    }
-                    return guess;
-                }
-
                 function renderCities() {
                     const container = document.getElementById('cityGrid');
                     container.innerHTML = cities.map((city, index) => `
@@ -574,13 +556,6 @@
                             <div class="city-time" id="local-time-${index}">Local time</div>
                             <div class="holiday-divider">New Year · 1 January</div>
                             <div class="city-timer" id="city-timer-${index}" role="timer" aria-label="Time until New Year in ${city.name}">
-                                <div class="unit"><strong data-unit="days">00</strong><span>Days</span></div>
-                                <div class="unit"><strong data-unit="hours">00</strong><span>Hours</span></div>
-                                <div class="unit"><strong data-unit="minutes">00</strong><span>Mins</span></div>
-                                <div class="unit"><strong data-unit="seconds">00</strong><span>Secs</span></div>
-                            </div>
-                            <div class="holiday-divider">Christmas · 25 December</div>
-                            <div class="city-timer christmas-timer" id="christmas-timer-${index}" role="timer" aria-label="Time until Christmas in ${city.name}">
                                 <div class="unit"><strong data-unit="days">00</strong><span>Days</span></div>
                                 <div class="unit"><strong data-unit="hours">00</strong><span>Hours</span></div>
                                 <div class="unit"><strong data-unit="minutes">00</strong><span>Mins</span></div>
@@ -607,24 +582,6 @@
                         Object.entries(units).forEach(([unit, value]) => {
                             timer.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, '0');
                         });
-
-                        let christmasYear = local.year;
-                        let christmasDifference = christmasInstant(christmasYear, city.zone) - now.getTime();
-                        if (christmasDifference < 0) {
-                            christmasYear = local.year + 1;
-                            christmasDifference = christmasInstant(christmasYear, city.zone) - now.getTime();
-                        }
-                        const christmasSeconds = Math.floor(Math.max(0, christmasDifference) / 1000);
-                        const christmasUnits = {
-                            days: Math.floor(christmasSeconds / 86400),
-                            hours: Math.floor(christmasSeconds / 3600) % 24,
-                            minutes: Math.floor(christmasSeconds / 60) % 60,
-                            seconds: christmasSeconds % 60
-                        };
-                        const christmasTimer = document.getElementById(`christmas-timer-${index}`);
-                        Object.entries(christmasUnits).forEach(([unit, value]) => {
-                            christmasTimer.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, '0');
-                        });
                         document.getElementById(`local-time-${index}`).textContent = formatter(city.zone, {
                             hour: 'numeric', minute: '2-digit', hour12: true
                         }).format(now);
@@ -646,23 +603,6 @@
                         mainSeconds: seconds % 60
                     };
                     Object.entries(values).forEach(([id, value]) => {
-                        document.getElementById(id).textContent = String(value).padStart(2, '0');
-                    });
-
-                    let christmasYear = now.getFullYear();
-                    let christmasDifference = new Date(christmasYear, 11, 25) - now;
-                    if (christmasDifference < 0) {
-                        christmasYear = now.getFullYear() + 1;
-                        christmasDifference = new Date(christmasYear, 11, 25) - now;
-                    }
-                    const christmasSeconds = Math.floor(Math.max(0, christmasDifference) / 1000);
-                    const christmasValues = {
-                        christmasDays: Math.floor(christmasSeconds / 86400),
-                        christmasHours: Math.floor(christmasSeconds / 3600) % 24,
-                        christmasMinutes: Math.floor(christmasSeconds / 60) % 60,
-                        christmasSeconds: christmasSeconds % 60
-                    };
-                    Object.entries(christmasValues).forEach(([id, value]) => {
                         document.getElementById(id).textContent = String(value).padStart(2, '0');
                     });
                 }
