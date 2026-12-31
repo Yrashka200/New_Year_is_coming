@@ -137,6 +137,8 @@
             .city-name { margin: 0; font-size: 1rem; font-weight: 650; }
             .city-time { margin: 4px 0 16px 38px; color: var(--muted); font-size: .77rem; font-variant-numeric: tabular-nums; }
             .city-timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+            .city-timer[hidden], .city-new-year[hidden] { display: none; }
+            .city-new-year { display: grid; min-height: 58px; place-items: center; color: var(--gold); font-size: .8rem; font-weight: 650; line-height: 1.4; text-align: center; }
             .unit { padding: 10px 3px 8px; border: 1px solid rgba(255, 255, 255, .06); border-radius: 11px; background: rgba(0, 0, 0, .22); text-align: center; }
             .unit strong { display: block; color: var(--gold); font-size: clamp(1.05rem, 2.4vw, 1.45rem); font-variant-numeric: tabular-nums; }
             .unit span { display: block; margin-top: 3px; color: var(--muted); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
@@ -555,12 +557,13 @@
                             </div>
                             <div class="city-time" id="local-time-${index}">Local time</div>
                             <div class="holiday-divider">New Year · 1 January</div>
-                            <div class="city-timer" id="city-timer-${index}" role="timer" aria-label="Time until New Year in ${city.name}">
+                            <div class="city-timer" id="city-timer-${index}" role="timer" aria-label="Countdown to New Year 2027 in ${city.name}">
                                 <div class="unit"><strong data-unit="days">00</strong><span>Days</span></div>
                                 <div class="unit"><strong data-unit="hours">00</strong><span>Hours</span></div>
                                 <div class="unit"><strong data-unit="minutes">00</strong><span>Mins</span></div>
                                 <div class="unit"><strong data-unit="seconds">00</strong><span>Secs</span></div>
                             </div>
+                            <div class="city-new-year" id="city-new-year-${index}" role="status" hidden>New Year 2027 has already begun here!</div>
                         </article>
                     `).join('');
                 }
@@ -569,19 +572,24 @@
                     const now = new Date();
                     cities.forEach((city, index) => {
                         const local = partsInZone(now, city.zone);
-                        const nextYear = local.year + 1;
-                        const difference = Math.max(0, newYearInstant(nextYear, city.zone) - now.getTime());
-                        const totalSeconds = Math.floor(difference / 1000);
-                        const units = {
-                            days: Math.floor(totalSeconds / 86400),
-                            hours: Math.floor(totalSeconds / 3600) % 24,
-                            minutes: Math.floor(totalSeconds / 60) % 60,
-                            seconds: totalSeconds % 60
-                        };
+                        const newYearHasBegun = local.year >= 2027;
                         const timer = document.getElementById(`city-timer-${index}`);
-                        Object.entries(units).forEach(([unit, value]) => {
-                            timer.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, '0');
-                        });
+                        const message = document.getElementById(`city-new-year-${index}`);
+                        timer.hidden = newYearHasBegun;
+                        message.hidden = !newYearHasBegun;
+                        if (!newYearHasBegun) {
+                            const difference = Math.max(0, newYearInstant(2027, city.zone) - now.getTime());
+                            const totalSeconds = Math.floor(difference / 1000);
+                            const units = {
+                                days: Math.floor(totalSeconds / 86400),
+                                hours: Math.floor(totalSeconds / 3600) % 24,
+                                minutes: Math.floor(totalSeconds / 60) % 60,
+                                seconds: totalSeconds % 60
+                            };
+                            Object.entries(units).forEach(([unit, value]) => {
+                                timer.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, '0');
+                            });
+                        }
                         document.getElementById(`local-time-${index}`).textContent = formatter(city.zone, {
                             hour: 'numeric', minute: '2-digit', hour12: true
                         }).format(now);
