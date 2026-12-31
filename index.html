@@ -119,6 +119,10 @@
             .main-timers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 620px; margin: 22px auto 0; }
             .main-timers .main-timer { margin: 0; width: 100%; }
             .timer-label { display: block; margin-bottom: 9px; color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+            .main-timers[hidden], .city-grid[hidden], .everywhere-message[hidden] { display: none; }
+            .everywhere-message { margin: 18px auto 0; padding: clamp(32px, 8vw, 64px) 24px; border: 1px solid var(--line); border-radius: 28px 18px; background: rgba(9, 14, 31, .82); box-shadow: 0 24px 70px rgba(0, 0, 0, .4); text-align: center; }
+            .everywhere-message h2 { margin: 0; color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; }
+            .everywhere-message p { margin: 14px 0 0; color: var(--cream); font-size: clamp(1rem, 3vw, 1.4rem); }
 
             .city-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
             .city-card {
@@ -379,7 +383,7 @@
                 <h1>✨ 2027 ✨</h1>
                 <div class="subhead">Christmas &amp; New Year · World cities</div>
                 <p class="intro">One magical season, many celebrations. See when Christmas and the New Year arrive across the world.</p>
-                <div class="main-timers">
+                <div class="main-timers" id="mainTimers">
                     <div>
                         <span class="timer-label">New Year · 1 January</span>
                         <div class="main-timer" id="mainTimer" role="timer" aria-label="Countdown to New Year">
@@ -393,6 +397,10 @@
             </header>
 
             <section class="city-grid" id="cityGrid" aria-label="New Year countdowns around the world"></section>
+            <section class="everywhere-message" id="everywhereMessage" role="status" aria-live="polite" hidden>
+                <h2>New Year has arrived everywhere!</h2>
+                <p>See you in December 2027!</p>
+            </section>
 
             <section class="letter-launch" aria-labelledby="letter-title">
                 <button class="letter-button" id="openLetter" type="button" aria-haspopup="dialog">
@@ -547,6 +555,8 @@
                     return guess;
                 }
 
+                let newYearHasArrivedEverywhere = false;
+
                 function renderCities() {
                     const container = document.getElementById('cityGrid');
                     container.innerHTML = cities.map((city, index) => `
@@ -570,9 +580,13 @@
 
                 function updateCities() {
                     const now = new Date();
+                    let allCitiesHaveCelebrated = true;
                     cities.forEach((city, index) => {
                         const local = partsInZone(now, city.zone);
                         const newYearHasBegun = local.year >= 2027;
+                        if (!newYearHasBegun) {
+                            allCitiesHaveCelebrated = false;
+                        }
                         const timer = document.getElementById(`city-timer-${index}`);
                         const message = document.getElementById(`city-new-year-${index}`);
                         timer.hidden = newYearHasBegun;
@@ -594,6 +608,10 @@
                             hour: 'numeric', minute: '2-digit', hour12: true
                         }).format(now);
                     });
+                    newYearHasArrivedEverywhere = allCitiesHaveCelebrated;
+                    document.getElementById('mainTimers').hidden = newYearHasArrivedEverywhere;
+                    document.getElementById('cityGrid').hidden = newYearHasArrivedEverywhere;
+                    document.getElementById('everywhereMessage').hidden = !newYearHasArrivedEverywhere;
                 }
 
                 renderCities();
@@ -601,6 +619,9 @@
                 window.setInterval(updateCities, 1000);
 
                 function updateMainTimer() {
+                    if (newYearHasArrivedEverywhere) {
+                        return;
+                    }
                     const now = new Date();
                     const difference = Math.max(0, new Date(now.getFullYear() + 1, 0, 1) - now);
                     const seconds = Math.floor(difference / 1000);
